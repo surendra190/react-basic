@@ -36,3 +36,29 @@ jobs:
         run: |
           test -d build
           echo "React production build completed successfully!"
+
+      # ------------------------------------------------
+      # AZURE STATIC WEB APP DEPLOYMENT
+      # ------------------------------------------------
+
+      # Step 1: Create an Azure Static Web App in Azure Portal.
+      # Step 2: Copy its Deployment Token.
+      # Step 3: Add the token in GitHub:
+      # Repository -> Settings -> Secrets and variables
+      # -> Actions -> New repository secret
+      #
+      # Secret Name:
+      # AZURE_STATIC_WEB_APPS_API_TOKEN
+      #
+      # Step 4: Uncomment the deployment step below.
+
+      # - name: Deploy React App to Azure Static Web Apps
+      #   uses: Azure/static-web-apps-deploy@v1
+      #   with:
+      #     azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+      #     repo_token: ${{ secrets.GITHUB_TOKEN }}
+      #     action: "upload"
+      #     app_location: "/"
+      #     api_location: ""
+      #     output_location: "build"
+      #     skip_app_build: true
